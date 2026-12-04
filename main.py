@@ -3,6 +3,8 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from conversation import Conversation
+from prompts import explain_concept, quiz_me, summarize_topic
 
 # Load API key from .env file
 load_dotenv()
@@ -29,28 +31,66 @@ Give clear and easy-to-understand answers.
 
 import time
 
-def ask_llm(prompt):
+
+
+def ask_llm(messages):
     try:
+        # Get the system prompt separately
+        system_prompt = next(
+            message["content"]
+            for message in messages
+            if message["role"] == "system"
+        )
+
+        # Convert conversation history into Gemini format
+        chat_history = []
+
+        for message in messages:
+
+            # Do not send system role in chat history
+            if message["role"] == "system":
+                continue
+
+            role = message["role"]
+
+            if role == "assistant":
+                role = "model"
+
+            chat_history.append({
+                "role": role,
+                "parts": [{"text": message["content"]}]
+            })
+
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-            contents=prompt,
+            contents=chat_history,
             config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
+                system_instruction=system_prompt,
                 max_output_tokens=300,
                 temperature=0.5
             )
         )
+
         return response.text
 
     except Exception as error:
         print("Gemini API error:", error)
         return None
+
+
     
-# Run the StudyBuddy chatbot
+
+
 if __name__ == "__main__":
+
+    conversation = Conversation()
 
     print("\nWelcome to StudyBuddy!")
     print("Your AI Study Assistant")
+    print("Commands:")
+    print("/explain <topic> - Explain a topic")
+    print("/quiz <topic> - Generate a quiz")
+    print("/summary <topic> - Summarize a topic")
     print("Type 'quit' to exit.\n")
 
     while True:
@@ -65,8 +105,35 @@ if __name__ == "__main__":
             print("Please enter a question.")
             continue
 
-        answer = ask_llm(question)
+        # Handle prompt template commands
+        if question.startswith("/explain "):
+            topic = question.split(" ", 1)[1].strip()
+            prompt = explain_concept(topic)
+
+        elif question.startswith("/quiz "):
+            topic = question.split(" ", 1)[1].strip()
+            prompt = quiz_me(topic)
+
+        elif question.startswith("/summary "):
+            topic = question.split(" ", 1)[1].strip()
+            prompt = summarize_topic(topic)
+
+        else:
+            prompt = question
+
+        # Check whether a command has a topic
+        if question.startswith(("/explain", "/quiz", "/summary")) and not topic:
+            print("Please enter a topic after the command.")
+            continue
+
+        # Save user's question or generated prompt
+        conversation.add_message("user", prompt)
+
+        # Send conversation history to Gemini
+        answer = ask_llm(conversation.get_messages())
 
         if answer:
+            conversation.add_message("assistant", answer)
+
             print("\nStudyBuddy:", answer)
             print()
