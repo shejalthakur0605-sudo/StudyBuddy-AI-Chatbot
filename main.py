@@ -5,6 +5,9 @@ from google import genai
 from google.genai import types
 from conversation import Conversation
 from prompts import explain_concept, quiz_me, summarize_topic
+from rag import load_notes, retrieve, answer_from_notes
+
+import time
 
 # Load API key from .env file
 load_dotenv()
@@ -27,12 +30,8 @@ Explain concepts in simple language.
 Give clear and easy-to-understand answers.
 """
 
+
 # Function to ask questions to Gemini
-
-import time
-
-
-
 def ask_llm(messages):
     try:
         # Get the system prompt separately
@@ -47,7 +46,6 @@ def ask_llm(messages):
 
         for message in messages:
 
-            # Do not send system role in chat history
             if message["role"] == "system":
                 continue
 
@@ -78,12 +76,12 @@ def ask_llm(messages):
         return None
 
 
-    
-
-
 if __name__ == "__main__":
 
     conversation = Conversation()
+
+    # Load personal notes and embeddings
+    all_chunks = load_notes()
 
     print("\nWelcome to StudyBuddy!")
     print("Your AI Study Assistant")
@@ -91,6 +89,7 @@ if __name__ == "__main__":
     print("/explain <topic> - Explain a topic")
     print("/quiz <topic> - Generate a quiz")
     print("/summary <topic> - Summarize a topic")
+    print("/notes <question> - Answer using your personal notes")
     print("Type 'quit' to exit.\n")
 
     while True:
@@ -105,7 +104,38 @@ if __name__ == "__main__":
             print("Please enter a question.")
             continue
 
-        # Handle prompt template commands
+        # Week 3: Answer using personal notes
+        if question.startswith("/notes"):
+
+            notes_question = question[len("/notes"):].strip()
+
+            if not notes_question:
+                print("Please enter a question after /notes.")
+                continue
+
+            # Retrieve the most relevant note
+            results = retrieve(notes_question, all_chunks, top_k=1)
+
+            if not results:
+                print("StudyBuddy: not covered in my notes")
+                continue
+
+            # Display similarity score
+            print("Similarity score:", round(results[0]["score"], 4))
+            
+            if results[0]["score"] < 0.5:
+                    print("StudyBuddy: not covered in my notes")
+                    print()
+                    continue
+
+            # Generate answer using retrieved notes
+            answer = answer_from_notes(notes_question, results)
+
+            print("\nStudyBuddy:", answer)
+            print()
+            continue
+
+        # Week 1 and Week 2: Handle prompt template commands
         if question.startswith("/explain "):
             topic = question.split(" ", 1)[1].strip()
             prompt = explain_concept(topic)

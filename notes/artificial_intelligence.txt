@@ -1,0 +1,37 @@
+ARTIFICIAL INTELLIGENCE
+
+Artificial Intelligence (AI) is a branch of computer science that focuses on creating machines and computer systems that can perform tasks requiring human intelligence.
+
+Examples of AI include virtual assistants, recommendation systems, face recognition, and self-driving technologies.
+
+Main Types of AI:
+
+1. Narrow AI:
+Narrow AI is designed to perform a specific task. Examples include voice assistants, spam filters, and face recognition systems.
+
+2. General AI:
+General AI refers to a theoretical system that can perform different intellectual tasks like a human being. It is still a research concept.
+
+Applications of AI:
+
+1. Healthcare: AI helps analyze medical images and support disease detection.
+2. Education: AI provides personalized learning and intelligent tutoring.
+3. Banking: AI helps detect unusual transactions and identify possible fraud.
+4. Transportation: AI supports route planning and autonomous vehicle research.
+5. Agriculture: AI helps monitor crops and identify plant diseases.
+
+Advantages of AI:
+
+1. Automates repetitive tasks.
+2. Processes large amounts of data.
+3. Can work continuously.
+4. Helps improve decision-making.
+
+Limitations of AI:
+
+1. Requires good-quality data.
+2. Can produce incorrect results.
+3. May contain bias.
+4. Cannot fully replace human creativity and judgment.
+
+Machine Learning is a subfield of AI that enables computers to learn patterns from data and make predictions without being explicitly programmed for every task.

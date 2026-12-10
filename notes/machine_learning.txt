@@ -1,0 +1,55 @@
+MACHINE LEARNING
+
+Machine Learning (ML) is a subfield of Artificial Intelligence that allows computers to learn from data and improve their performance without being explicitly programmed for every task.
+
+Types of Machine Learning:
+
+1. Supervised Learning:
+The model learns using labelled data, where both input and correct output are provided.
+Examples: Email spam detection and house price prediction.
+
+2. Unsupervised Learning:
+The model learns from unlabelled data and identifies hidden patterns or groups.
+Examples: Customer segmentation and clustering.
+
+3. Reinforcement Learning:
+The model learns by interacting with an environment and receiving rewards or penalties.
+Examples: Game-playing systems and robot navigation.
+
+Important Machine Learning Algorithms:
+
+1. Linear Regression:
+Used to predict continuous numerical values, such as house prices.
+
+2. Logistic Regression:
+Used mainly for classification problems, such as predicting whether an email is spam.
+
+3. Decision Tree:
+Uses a tree-like structure of decisions to make predictions.
+
+4. Random Forest:
+Combines multiple decision trees to improve prediction accuracy and reduce overfitting.
+
+5. K-Nearest Neighbors (KNN):
+Predicts the class or value of a new data point using its nearest data points.
+
+Machine Learning Workflow:
+
+1. Collect the dataset.
+2. Clean and preprocess the data.
+3. Split data into training and testing sets.
+4. Select a suitable algorithm.
+5. Train the model.
+6. Evaluate model performance.
+7. Use the trained model for predictions.
+
+Common Evaluation Metrics:
+
+1. Accuracy: Measures the proportion of correct predictions.
+2. Precision: Measures how many predicted positive cases are actually positive.
+3. Recall: Measures how many actual positive cases are correctly identified.
+4. F1-score: Combines precision and recall into one metric.
+
+Overfitting occurs when a model learns the training data too closely and performs poorly on new data.
+
+Underfitting occurs when a model is too simple to learn important patterns from the data.

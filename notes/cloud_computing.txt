@@ -1,0 +1,54 @@
+CLOUD COMPUTING
+
+Cloud Computing is the delivery of computing services such as servers, storage, databases, networking, and software over the internet.
+
+It allows users to access computing resources without owning or maintaining physical infrastructure.
+
+Types of Cloud Computing:
+
+1. Public Cloud:
+Services are provided over the internet and shared among multiple customers.
+Example: Microsoft Azure and Google Cloud.
+
+2. Private Cloud:
+Cloud infrastructure is dedicated to a single organization.
+
+3. Hybrid Cloud:
+Combines public and private cloud environments.
+
+Cloud Service Models:
+
+1. IaaS (Infrastructure as a Service):
+Provides virtual machines, storage, and networking.
+Example: Amazon EC2.
+
+2. PaaS (Platform as a Service):
+Provides a platform for developing, testing, and deploying applications.
+Example: Google App Engine.
+
+3. SaaS (Software as a Service):
+Provides ready-to-use software over the internet.
+Example: Gmail and Microsoft 365.
+
+Advantages of Cloud Computing:
+
+1. Reduces hardware and maintenance costs.
+2. Provides access from different locations.
+3. Offers flexible storage and computing resources.
+4. Supports backup and disaster recovery.
+5. Allows resources to scale according to demand.
+
+Limitations of Cloud Computing:
+
+1. Requires a reliable internet connection.
+2. Security and privacy need careful management.
+3. Service interruptions may affect availability.
+4. Costs can increase with high resource usage.
+
+Examples of Cloud Platforms:
+
+1. Amazon Web Services (AWS).
+2. Microsoft Azure.
+3. Google Cloud Platform (GCP).
+
+Cloud computing is widely used in education, banking, healthcare, business applications, and data storage.
