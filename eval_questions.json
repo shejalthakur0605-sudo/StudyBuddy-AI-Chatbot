@@ -1,0 +1,34 @@
+[
+    {
+        "question": "What is Artificial Intelligence?",
+        "expected_keyword": "intelligence"
+    },
+    {
+        "question": "What is Machine Learning?",
+        "expected_keyword": "learning"
+    },
+    {
+        "question": "What is supervised learning?",
+        "expected_keyword": "labelled"
+    },
+    {
+        "question": "What is unsupervised learning?",
+        "expected_keyword": "patterns"
+    },
+    {
+        "question": "What is cloud computing?",
+        "expected_keyword": "internet"
+    },
+    {
+        "question": "What is cybersecurity?",
+        "expected_keyword": "security"
+    },
+    {
+        "question": "What is encryption?",
+        "expected_keyword": "data"
+    },
+    {
+        "question": "What is a firewall?",
+        "expected_keyword": "network"
+    }
+]
