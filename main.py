@@ -64,7 +64,7 @@ def ask_llm(messages):
             contents=chat_history,
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
-                max_output_tokens=300,
+                max_output_tokens=1000,
                 temperature=0.5
             )
         )

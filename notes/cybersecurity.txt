@@ -1,0 +1,15 @@
+Cybersecurity
+
+Cybersecurity is the practice of protecting computers,
+networks and data from digital attacks.
+
+Common cybersecurity threats include phishing,
+malware, ransomware and password attacks.
+
+A firewall monitors incoming and outgoing network traffic
+and helps block unauthorized access.
+
+Encryption is a method of protecting digital information by converting readable text into ciphertext for example, HTTPS.
+
+Multi-factor Authentication adds an extra layer of
+security by requiring more than one form of verification.
