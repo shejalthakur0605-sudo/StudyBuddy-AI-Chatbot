@@ -157,13 +157,15 @@ if question := st.chat_input("Ask me anything about your studies..."):
 
     # Basic guardrail for unrelated questions
     off_topic_keywords = [
-        "weather",
-        "cricket score",
-        "football score",
-        "movie recommendation",
-        "celebrity gossip",
-        "stock price"
-    ]
+    "weather",
+    "cricket score",
+    "football score",
+    "movie recommendation",
+    "recommend a movie",
+    "recommend me a movie",
+    "celebrity gossip",
+    "stock price"
+]
 
     if any(keyword in question.lower() for keyword in off_topic_keywords):
 
