@@ -1,4 +1,3 @@
-
 SYSTEM_PROMPT = """
 You are StudyBuddy, a helpful AI study assistant for college students.
 
@@ -11,33 +10,34 @@ Your responsibilities:
 6. Keep answers relevant to the student's question.
 """
 
+
 def explain_concept(topic):
     return f"""
-    Explain the topic '{topic}' in simple language.
+Explain the topic '{topic}' in simple language.
 
-    Include:
-    1. A short introduction.
-    2. Important points.
-    3. A simple real-life example.
-    4. A short conclusion.
-    """
+Include:
+1. A short introduction.
+2. Important points.
+3. A simple real-life example.
+4. A short conclusion.
+"""
 
 
 def quiz_me(topic, num_questions=5):
     return f"""
-    Create a quiz about '{topic}'.
+Create a quiz about '{topic}'.
 
-    Instructions:
-    1. Generate {num_questions} multiple-choice questions.
-    2. Give four options for each question.
-    3. Include the correct answer after each question.
-    4. Keep the questions suitable for a college student.
-    """
+Instructions:
+1. Generate {num_questions} multiple-choice questions.
+2. Give four options for each question.
+3. Include the correct answer after each question.
+4. Keep the questions suitable for a college student.
+"""
 
 
 def summarize_topic(topic):
     return f"""
-    Summarize '{topic}' in simple language.
+Summarize '{topic}' in simple language.
 
-    Include the most important points in short bullet points.
-    """
+Include the most important points in short bullet points.
+"""

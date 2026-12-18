@@ -1,8 +1,8 @@
+import time
+from functools import lru_cache
 import math
-import json
-import hashlib
-import os
 from dotenv import load_dotenv
+import os
 from google import genai
 
 # Load API key from .env file
@@ -11,7 +11,7 @@ load_dotenv()
 # Create Gemini client
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-
+@lru_cache(maxsize=128)
 def embed(text):
     """
     Convert text into a numerical vector using Gemini.
@@ -132,17 +132,20 @@ def load_notes():
     return all_chunks
 
 
-def retrieve(question, all_chunks, top_k=1):
-    """
-    Find the most relevant note chunks for a question.
-    """
 
+def retrieve(question, all_chunks, top_k=3):
+    if not all_chunks:
+        return []
+
+    start = time.perf_counter()
     question_vector = embed(question)
+    embedding_time = time.perf_counter() - start
+
+    start = time.perf_counter()
 
     results = []
 
     for item in all_chunks:
-
         score = cosine_similarity(
             question_vector,
             item["embedding"]
@@ -154,19 +157,28 @@ def retrieve(question, all_chunks, top_k=1):
             "score": score
         })
 
-    # Sort by similarity score (highest first)
     results.sort(
         key=lambda x: x["score"],
         reverse=True
     )
 
+    retrieval_time = time.perf_counter() - start
+
+    print(f"Question embedding: {embedding_time:.2f}s")
+    print(f"Similarity search: {retrieval_time:.2f}s")
+
     return results[:top_k]
+
+
 
 
 def answer_from_notes(question, retrieved_chunks):
     """
-    Generate an answer using only the retrieved notes.
+    Generate an accurate answer using retrieved study notes.
     """
+
+    if not retrieved_chunks:
+        return "not covered in my notes"
 
     context = "\n\n".join(
         f"Source: {item['source']}\n{item['text']}"
@@ -174,19 +186,65 @@ def answer_from_notes(question, retrieved_chunks):
     )
 
     prompt = f"""
-    Answer the question using ONLY the study notes below.
+You are StudyBuddy, a helpful AI study assistant.
 
-    If the answer is not available in the notes,
-    respond exactly: "not covered in my notes".
+Answer the student's question using the provided study notes.
 
-    Do not use outside knowledge.
+Instructions:
+1. Use the retrieved notes as your primary source.
+2. Answer only what the notes support.
+3. Explain concepts in simple and clear language.
+4. Organize longer answers using bullet points when helpful.
+5. You may provide simple illustrative real-life examples.
+6. Clearly label examples as illustrative.
+7. If the notes contain only partial information,
+   explain what is available and mention what is missing.
+8. Do not invent facts or unsupported information.
+9. If the main concept is not covered in the notes,
+   respond exactly: "not covered in my notes".
 
-    Study Notes:
-    {context}
+Study Notes:
+{context}
+
+Question: {question}
+
+Answer:
+"""
+
+    start = time.perf_counter()
+
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
+    )
+
+    generation_time = time.perf_counter() - start
+
+    print(f"Answer generation: {generation_time:.2f}s")
+
+    return response.text.strip() if response.text else (
+        "Sorry, I couldn't generate an answer. Please try again."
+    )
+
+
+def is_academic_question(question):
+    """
+    Check whether a question is related to an academic subject.
+    """
+
+    prompt = f"""
+    Classify the user's question.
+
+    Return only one word:
+    ACADEMIC - if it is related to education, learning,
+    science, technology, programming, engineering,
+    mathematics, or other academic subjects.
+
+    NON_ACADEMIC - if it is about entertainment,
+    weather, sports scores, shopping, personal recommendations,
+    or unrelated everyday activities.
 
     Question: {question}
-
-    Answer:
     """
 
     response = client.models.generate_content(
@@ -194,48 +252,8 @@ def answer_from_notes(question, retrieved_chunks):
         contents=prompt
     )
 
-    return response.text
+    result = response.text.strip().upper()
 
-
-if __name__ == "__main__":
-
-    # Load notes and embeddings
-    all_chunks = load_notes()
-
-    print("\nAll notes processed successfully!")
-    print("Total chunks:", len(all_chunks))
-
-    for i, item in enumerate(all_chunks):
-        print(f"\nChunk {i + 1}")
-        print("Source:", item["source"])
-        print("Text:", item["text"][:100])
-        print("Embedding length:", len(item["embedding"]))
-
-    # Test cosine similarity
-    vector_a = [1, 2, 3]
-    vector_b = [1, 2, 3]
-
-    score = cosine_similarity(vector_a, vector_b)
-
-    print("\nCosine Similarity Test:")
-    print("Similarity score:", score)
-
-    # Test note retrieval
-    question = "Who was the first person to walk on the moon?"
-
-    results = retrieve(question, all_chunks)
-
-    print("\nRetrieved Notes:")
-
-    for result in results:
-        print("\nSource:", result["source"])
-        print("Similarity:", round(result["score"], 4))
-        print("Text:", result["text"][:200])
-
-        # Generate answer using retrieved notes
-        answer = answer_from_notes(question, results)
-
-        print("\nAnswer from Notes:")
-        print(answer)
+    return result == "ACADEMIC"
 
 

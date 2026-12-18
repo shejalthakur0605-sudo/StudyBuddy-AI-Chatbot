@@ -1,12 +1,10 @@
-
 import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from conversation import Conversation
 from prompts import explain_concept, quiz_me, summarize_topic
-from rag import load_notes, retrieve, answer_from_notes
-
+from rag import retrieve, answer_from_notes
 import time
 
 # Load API key from .env file
@@ -80,9 +78,6 @@ if __name__ == "__main__":
 
     conversation = Conversation()
 
-    # Load personal notes and embeddings
-    all_chunks = load_notes()
-
     print("\nWelcome to StudyBuddy!")
     print("Your AI Study Assistant")
     print("Commands:")
@@ -102,37 +97,6 @@ if __name__ == "__main__":
 
         if not question:
             print("Please enter a question.")
-            continue
-
-        # Week 3: Answer using personal notes
-        if question.startswith("/notes"):
-
-            notes_question = question[len("/notes"):].strip()
-
-            if not notes_question:
-                print("Please enter a question after /notes.")
-                continue
-
-            # Retrieve the most relevant note
-            results = retrieve(notes_question, all_chunks, top_k=1)
-
-            if not results:
-                print("StudyBuddy: not covered in my notes")
-                continue
-
-            # Display similarity score
-            print("Similarity score:", round(results[0]["score"], 4))
-            
-            if results[0]["score"] < 0.5:
-                    print("StudyBuddy: not covered in my notes")
-                    print()
-                    continue
-
-            # Generate answer using retrieved notes
-            answer = answer_from_notes(notes_question, results)
-
-            print("\nStudyBuddy:", answer)
-            print()
             continue
 
         # Week 1 and Week 2: Handle prompt template commands
